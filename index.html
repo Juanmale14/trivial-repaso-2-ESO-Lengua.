@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trivial — Lengua y Literatura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       PALETA PASTEL Y VARIABLES (SIN TAILWIND)
+       ========================================================================= */
+    :root {
+      --bg-card: #ffffff;
+      --bg-soft: #f4f0fa;
+      --border-soft: #e2d9f0;
+      --text-main: #2e293d;
+      --text-muted: #68617d;
+      --shadow-soft: 0 10px 28px rgba(72, 56, 112, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+
+      /* Colores de las 4 categorías del Trivial */
+      --cat-figuras: #dcd2f2;       /* Lavanda pastel */
+      --cat-figuras-dark: #6b4fa8;
+      --cat-generos: #cdeee0;       /* Menta pastel */
+      --cat-generos-dark: #256e52;
+      --cat-comunicacion: #d6eaf8;  /* Cielo pastel */
+      --cat-comunicacion-dark: #255d87;
+      --cat-gramatica: #fde0cf;     /* Melocotón pastel */
+      --cat-gramatica-dark: #a34e21;
+      --cat-textos: #fcf0c7;        /* Mantequilla pastel */
+      --cat-textos-dark: #826010;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(155deg, #f8f5fc 0%, #eef6f9 50%, #fdf4ec 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 18px;
+      line-height: 1.45;
+    }
+
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* =========================================================================
+       CABECERA
+       ========================================================================= */
+    .topbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--cat-figuras), var(--cat-comunicacion));
+      border: 2px solid var(--cat-figuras-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--cat-figuras-dark);
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       BOTONES
+       ========================================================================= */
+    .btn {
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(72, 56, 112, 0.12);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--cat-figuras);
+      color: var(--cat-figuras-dark);
+      border-color: #c2b2e8;
+    }
+
+    .btn-mint {
+      background: var(--cat-generos);
+      color: var(--cat-generos-dark);
+      border-color: #a7dec6;
+    }
+
+    .btn-sky {
+      background: var(--cat-comunicacion);
+      color: var(--cat-comunicacion-dark);
+      border-color: #b4d5ec;
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border-soft);
+    }
+
+    /* =========================================================================
+       LEYENDA DE CATEGORÍAS
+       ========================================================================= */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0, 0, 0, 0.18);
+    }
+
+    /* =========================================================================
+       CUADRÍCULA PRINCIPAL
+       ========================================================================= */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 410px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* =========================================================================
+       TABLERO Y DADO
+       ========================================================================= */
+    .board-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .board-svg {
+      width: 100%;
+      max-width: 365px;
+      height: auto;
+      display: block;
+    }
+
+    .tile-circle {
+      stroke: #ffffff;
+      stroke-width: 3;
+      transition: transform 0.15s ease;
+    }
+
+    .tile-circle.hq {
+      stroke: #2e293d;
+      stroke-width: 3.5;
+    }
+
+    .tile-circle.active-tile {
+      stroke: #2e293d;
+      stroke-width: 5;
+    }
+
+    .dice-box {
+      width: 100%;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dice-face {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 2px solid var(--border-soft);
+      display: grid;
+      place-items: center;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--cat-figuras-dark);
+      flex-shrink: 0;
+    }
+
+    .dice-info {
+      flex: 1;
+    }
+
+    .dice-info strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .dice-info span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       JUGADORES Y QUESITOS
+       ========================================================================= */
+    .players-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .players-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .player-card {
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      background: #faf8fd;
+    }
+
+    .player-card.active {
+      border-color: var(--cat-figuras-dark);
+      background: #f5f0fc;
+    }
+
+    .player-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .wedges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .wedge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      opacity: 0.35;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .wedge.earned {
+      opacity: 1;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* =========================================================================
+       TARJETA DE PREGUNTA
+       ========================================================================= */
+    .status-banner {
+      background: var(--cat-comunicacion);
+      color: var(--cat-comunicacion-dark);
+      border-left: 5px solid var(--cat-comunicacion-dark);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+
+    .status-banner.success {
+      background: var(--cat-generos);
+      color: var(--cat-generos-dark);
+      border-left-color: var(--cat-generos-dark);
+    }
+
+    .status-banner.error {
+      background: #fad6e2;
+      color: #9e3559;
+      border-left-color: #9e3559;
+    }
+
+    .question-box {
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      background: #fcfbfe;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cat-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .q-source {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .q-text {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .options-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: var(--bg-soft);
+      border-color: var(--cat-figuras-dark);
+    }
+
+    .opt-btn.correct {
+      background: var(--cat-generos);
+      border-color: var(--cat-generos-dark);
+      color: var(--cat-generos-dark);
+    }
+
+    .opt-btn.wrong {
+      background: #fad6e2;
+      border-color: #9e3559;
+      color: #9e3559;
+    }
+
+    .rules-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-soft);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .rules-box strong {
+      color: var(--text-main);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- CABECERA -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">T</div>
+        <div>
+          <h1>Trivial de Lengua y Literatura</h1>
+          <p>Reglas clásicas · 5 categorías · Preguntas de tus apuntes</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnModeToggle" class="btn btn-sky" type="button">Modo: 2 Jugadores</button>
+        <button id="btnRestart" class="btn btn-primary" type="button">Nueva partida</button>
+      </div>
+    </header>
+
+    <!-- LEYENDA DE CATEGORÍAS -->
+    <section class="legend" aria-label="Categorías del Trivial">
+      <span class="legend-item"><span class="dot" style="background: var(--cat-figuras);"></span>Figuras literarias</span>
+      <span class="legend-item"><span class="dot" style="background: var(--cat-generos);"></span>Géneros y subgéneros</span>
+      <span class="legend-item"><span class="dot" style="background: var(--cat-comunicacion);"></span>Comunicación</span>
+      <span class="legend-item"><span class="dot" style="background: var(--cat-gramatica);"></span>Categorías gramaticales</span>
+      <span class="legend-item"><span class="dot" style="background: var(--cat-textos);"></span>Textos (narrativo y descriptivo)</span>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-grid">
+      <!-- TABLERO Y DADO -->
+      <section class="panel board-wrap">
+        <svg id="boardSvg" class="board-svg" viewBox="0 0 360 360" role="img" aria-label="Tablero circular de Trivial"></svg>
+
+        <div class="dice-box">
+          <div id="diceFace" class="dice-face">🎲</div>
+          <div class="dice-info">
+            <strong id="turnLabel">Turno de Jugadora 1</strong>
+            <span id="diceHint">Lanza el dado para avanzar por el tablero.</span>
+          </div>
+          <button id="btnRoll" class="btn btn-mint" type="button">Lanzar dado</button>
+        </div>
+      </section>
+
+      <!-- MARCADOR, PREGUNTA Y REGLAS -->
+      <section class="panel">
+        <div class="players-row" id="playersRow"></div>
+
+        <div id="statusBanner" class="status-banner">
+          ¡Bienvenidos! Consigue los 5 quesitos (en las casillas de borde marcado ★) y responde en el centro para ganar.
+        </div>
+
+        <div id="questionCard" class="question-box hidden">
+          <div class="q-meta">
+            <span id="qCategoryBadge" class="cat-badge">Categoría</span>
+            <span id="qSource" class="q-source">Documento</span>
+          </div>
+          <h2 id="qText" class="q-text">Pregunta</h2>
+          <div id="optionsList" class="options-list"></div>
+        </div>
+
+        <div id="victoryCard" class="question-box hidden" style="text-align: center;">
+          <h2 id="victoryTitle" style="font-size: 1.5rem; margin-bottom: 8px;">¡Victoria!</h2>
+          <p id="victoryDesc" style="color: var(--text-muted); margin-bottom: 16px;"></p>
+          <button id="btnPlayAgain" class="btn btn-primary" type="button">Jugar otra partida</button>
+        </div>
+
+        <div class="rules-box">
+          <strong>Reglas clásicas del Trivial:</strong>
+          1) Lanza el dado y avanza en sentido horario.
+          2) Si aciertas la pregunta de la casilla, repites turno.
+          3) Las <strong>casillas con ★</strong> otorgan el <strong>quesito</strong> de su categoría si aciertas.
+          4) Con los <strong>5 quesitos</strong>, entra al centro (o responde la pregunta final) para ganar la partida.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    /* =======================================================================
+       CATEGORÍAS Y PALETA
+       ======================================================================= */
+    const CATEGORIES = [
+      { id: "figuras", name: "Figuras literarias", color: "#dcd2f2", text: "#6b4fa8" },
+      { id: "generos", name: "Géneros y subgéneros", color: "#cdeee0", text: "#256e52" },
+      { id: "comunicacion", name: "Comunicación", color: "#d6eaf8", text: "#255d87" },
+      { id: "gramatica", name: "Categorías gramaticales", color: "#fde0cf", text: "#a34e21" },
+      { id: "textos", name: "Textos (narrativo y descriptivo)", color: "#fcf0c7", text: "#826010" }
+    ];
+
+    /* =======================================================================
+       BANCO DE PREGUNTAS EXTRAÍDAS DE LOS DOCUMENTOS ADJUNTOS
+       ======================================================================= */
+    const QUESTIONS = {
+      figuras: [
+        {
+          source: "Mapa-mental-de-las-figuras-Literarias.pdf",
+          q: "¿Qué figura literaria compara dos cosas sin usar 'como' ni 'parece'?",
+          options: ["Metáfora", "Comparación (símil)", "Hipérbaton", "Onomatopeya"],
+          answer: 0
+        },
+        {
+          source: "Mapa-mental-de-las-figuras-Literarias.pdf",
+          q: "¿Cuál es un ejemplo de comparación (símil) del mapa mental?",
+          options: ["Eres tan brillante como una estrella.", "Eres un sol que ilumina mi vida.", "¡Bang! ¡Bum! ¡Pum!", "Un silencio ensordecedor."],
+          answer: 0
+        },
+        {
+          source: "Mapa-mental-de-las-figuras-Literarias.pdf",
+          q: "¿Qué figura atribuye características humanas a animales o cosas?",
+          options: ["Personificación", "Epífora", "Anáfora", "Oxímoron"],
+          answer: 0
+        },
+        {
+          source: "Mapa-mental-de-las-figuras-Literarias.pdf",
+          q: "¿Qué figura repite palabras al comienzo de versos u oraciones?",
+          options: ["Anáfora", "Epífora", "Hipérbole", "Aliteración"],
+          answer: 0
+        },
+        {
+          source: "Mapa-mental-de-las-figuras-Literarias.pdf",
+          q: "¿Qué figura une dos palabras o ideas contrarias como 'Un silencio ensordecedor'?",
+          options: ["Oxímoron", "Hipérbaton", "Símil", "Metáfora"],
+          answer: 0
+        }
+      ],
+      generos: [
+        {
+          source: "Esquemas-genilaes-de-Lengua-y-Literatura_4-4.pdf",
+          q: "¿Qué subgénero narrativo es un relato breve que deja una moraleja?",
+          options: ["Fábula", "Novela", "Biografía", "Elegía"],
+          answer: 0
+        },
+        {
+          source: "Esquemas-genilaes-de-Lengua-y-Literatura_4-4.pdf",
+          q: "¿Qué subgénero lírico ensalza algo o a alguien?",
+          options: ["Oda", "Sainete", "Comedia", "Leyenda"],
+          answer: 0
+        },
+        {
+          source: "Esquemas-genilaes-de-Lengua-y-Literatura_4-4.pdf",
+          q: "¿Qué subgénero dramático tiene final feliz y tono humorístico?",
+          options: ["Comedia", "Tragedia", "Elegía", "Romance"],
+          answer: 0
+        },
+        {
+          source: "Esquemas-genilaes-de-Lengua-y-Literatura_4-4.pdf",
+          q: "¿Qué caracteriza al género lírico según el esquema?",
+          options: ["Se escribe en verso y expresa sentimientos", "Predomina el diálogo y las acotaciones", "Cuenta la vida real de una persona", "Es un relato extenso y complejo"],
+          answer: 0
+        }
+      ],
+      comunicacion: [
+        {
+          source: "Elementos comunicación.pdf",
+          q: "¿Quién recibe e interpreta el mensaje?",
+          options: ["El receptor", "El emisor", "El canal", "El referente"],
+          answer: 0
+        },
+        {
+          source: "Elementos comunicación.pdf",
+          q: "¿Qué es el código en la comunicación?",
+          options: ["Sistema de signos que utilizamos (español, emojis)", "El lugar donde ocurre la charla", "El medio físico como el aire", "La interferencia o distracción"],
+          answer: 0
+        },
+        {
+          source: "Elementos comunicación.pdf",
+          q: "¿Qué es el contexto?",
+          options: ["La situación en la que se produce la comunicación", "La persona que envía el mensaje", "El tema del examen", "Un gesto con las manos"],
+          answer: 0
+        },
+        {
+          source: "Elementos comunicación.pdf",
+          q: "¿Qué debemos hacer para comunicarnos bien según el documento?",
+          options: ["Compartir el código y adaptarnos al contexto", "Evitar siempre el canal escrito", "Usar solo comunicación no verbal", "Aumentar el ruido ambiental"],
+          answer: 0
+        }
+      ],
+      gramatica: [
+        {
+          source: "Categorías.pdf",
+          q: "¿Qué categoría acompaña al sustantivo para precisarlo o limitarlo, siempre delante?",
+          options: ["Determinante", "Adverbio", "Preposición", "Interjección"],
+          answer: 0
+        },
+        {
+          source: "Categorías.pdf",
+          q: "¿Qué categoría expresa emociones, sentimientos o reacciones (¡Ay!, ¡Uf!)?",
+          options: ["Interjección", "Conjunción", "Determinante", "Sustantivo"],
+          answer: 0
+        },
+        {
+          source: "Categorías.pdf",
+          q: "¿Qué categoría es el núcleo del predicado y presenta persona, número, tiempo y modo?",
+          options: ["Verbo", "Adjetivo", "Preposición", "Pronombre"],
+          answer: 0
+        },
+        {
+          source: "Categorías.pdf",
+          q: "¿Qué categoría es invariable y modifica al verbo, a un adjetivo o a otro adverbio?",
+          options: ["Adverbio", "Sustantivo", "Determinante", "Pronombre"],
+          answer: 0
+        }
+      ],
+      textos: [
+        {
+          source: "Texto narrativo.docx",
+          q: "¿Qué tipo de narración incluye elementos imaginarios como magia o seres fantásticos?",
+          options: ["Fantástica", "Realista", "Policiaca", "De ciencia ficción"],
+          answer: 0
+        },
+        {
+          source: "Texto narrativo.docx",
+          q: "¿Qué caracteriza a un narrador en 3.ª persona?",
+          options: ["No participa en la historia y usa él, ella, ellos", "Es protagonista y usa yo, me, mi", "Solo aparece en textos descriptivos", "No existe en la narración"],
+          answer: 0
+        },
+        {
+          source: "Texto descriptivo.docx",
+          q: "¿Qué tipo de descripción explica rasgos físicos y psicológicos?",
+          options: ["Descripción de personas", "Descripción de objetos", "Descripción de animales", "Orden espacial"],
+          answer: 0
+        },
+        {
+          source: "Texto descriptivo.docx",
+          q: "¿Qué orden descriptivo empieza por una idea amplia y añade detalles?",
+          options: ["De lo general a lo particular", "De lo particular a lo general", "Orden alfabético", "De abajo arriba"],
+          answer: 0
+        }
+      ]
+    };
+
+    /* =======================================================================
+       TABLERO DE 15 CASILLAS CIRCULARES (3 POR CATEGORÍA, 1 HQ CON QUESITO)
+       ======================================================================= */
+    const NUM_TILES = 15;
+    const TILE_CATEGORIES = Array.from({ length: NUM_TILES }, (_, i) => CATEGORIES[i % CATEGORIES.length]);
+    const HQ_TILES = new Set([0, 3, 6, 9, 12]); // Casillas con ★ para ganar quesito
+
+    const state = {
+      twoPlayers: true,
+      players: [],
+      currentPlayer: 0,
+      phase: "roll", // "roll" | "answer" | "victory"
+      lastDice: null,
+      activeQuestion: null,
+      isFinalQuestion: false,
+      usedQuestions: {}
+    };
+
+    const el = {
+      boardSvg: document.getElementById("boardSvg"),
+      diceFace: document.getElementById("diceFace"),
+      turnLabel: document.getElementById("turnLabel"),
+      diceHint: document.getElementById("diceHint"),
+      btnRoll: document.getElementById("btnRoll"),
+      btnModeToggle: document.getElementById("btnModeToggle"),
+      btnRestart: document.getElementById("btnRestart"),
+      btnPlayAgain: document.getElementById("btnPlayAgain"),
+      playersRow: document.getElementById("playersRow"),
+      statusBanner: document.getElementById("statusBanner"),
+      questionCard: document.getElementById("questionCard"),
+      qCategoryBadge: document.getElementById("qCategoryBadge"),
+      qSource: document.getElementById("qSource"),
+      qText: document.getElementById("qText"),
+      optionsList: document.getElementById("optionsList"),
+      victoryCard: document.getElementById("victoryCard"),
+      victoryTitle: document.getElementById("victoryTitle"),
+      victoryDesc: document.getElementById("victoryDesc")
+    };
+
+    function getTileCoords(index) {
+      const angle = (index / NUM_TILES) * Math.PI * 2 - Math.PI / 2;
+      const cx = 180 + Math.cos(angle) * 132;
+      const cy = 180 + Math.sin(angle) * 132;
+      return { x: cx, y: cy };
+    }
+
+    function renderBoard() {
+      el.boardSvg.innerHTML = "";
+
+      // Pista circular
+      const ring = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      ring.setAttribute("cx", "180");
+      ring.setAttribute("cy", "180");
+      ring.setAttribute("r", "132");
+      ring.setAttribute("fill", "none");
+      ring.setAttribute("stroke", "#e2d9f0");
+      ring.setAttribute("stroke-width", "6");
+      el.boardSvg.appendChild(ring);
+
+      // Centro del tablero
+      const center = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      center.setAttribute("cx", "180");
+      center.setAttribute("cy", "180");
+      center.setAttribute("r", "54");
+      center.setAttribute("fill", "#f4f0fa");
+      center.setAttribute("stroke", "#7d63b8");
+      center.setAttribute("stroke-width", "3");
+      el.boardSvg.appendChild(center);
+
+      const centerText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      centerText.setAttribute("x", "180");
+      centerText.setAttribute("y", "185");
+      centerText.setAttribute("text-anchor", "middle");
+      centerText.setAttribute("font-size", "13");
+      centerText.setAttribute("font-weight", "800");
+      centerText.setAttribute("fill", "#6b4fa8");
+      centerText.textContent = "TRIVIAL";
+      el.boardSvg.appendChild(centerText);
+
+      // Casillas
+      for (let i = 0; i < NUM_TILES; i++) {
+        const { x, y } = getTileCoords(i);
+        const cat = TILE_CATEGORIES[i];
+        const isHq = HQ_TILES.has(i);
+
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("cx", String(x));
+        c.setAttribute("cy", String(y));
+        c.setAttribute("r", isHq ? "23" : "18");
+        c.setAttribute("fill", cat.color);
+        c.setAttribute("class", `tile-circle ${isHq ? "hq" : ""}`);
+        el.boardSvg.appendChild(c);
+
+        if (isHq) {
+          const star = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          star.setAttribute("x", String(x));
+          star.setAttribute("y", String(y + 5));
+          star.setAttribute("text-anchor", "middle");
+          star.setAttribute("font-size", "14");
+          star.setAttribute("font-weight", "800");
+          star.setAttribute("fill", cat.text);
+          star.textContent = "★";
+          el.boardSvg.appendChild(star);
+        }
+      }
+
+      // Fichas de jugadores
+      state.players.forEach((p, idx) => {
+        const { x, y } = getTileCoords(p.pos);
+        const offsetX = idx === 0 ? -9 : 9;
+        const offsetY = idx === 0 ? -9 : 9;
+
+        const token = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        token.setAttribute("cx", String(x + offsetX));
+        token.setAttribute("cy", String(y + offsetY));
+        token.setAttribute("r", "8");
+        token.setAttribute("fill", idx === 0 ? "#6b4fa8" : "#256e52");
+        token.setAttribute("stroke", "#ffffff");
+        token.setAttribute("stroke-width", "2.5");
+        el.boardSvg.appendChild(token);
+      });
+    }
+
+    function renderPlayers() {
+      el.playersRow.innerHTML = "";
+      state.players.forEach((p, idx) => {
+        const card = document.createElement("div");
+        card.className = `player-card ${idx === state.currentPlayer ? "active" : ""}`;
+
+        const wedgesHtml = CATEGORIES.map(cat => {
+          const earned = p.wedges.has(cat.id);
+          return `<span class="wedge ${earned ? "earned" : ""}" style="background:${cat.color}; color:${cat.text};">${cat.name.split(" ")[0]}</span>`;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="player-name">
+            <span>${p.name}</span>
+            <span>${p.wedges.size}/5 quesitos</span>
+          </div>
+          <div class="wedges">${wedgesHtml}</div>
+        `;
+        el.playersRow.appendChild(card);
+      });
+    }
+
+    function pickQuestion(catId) {
+      const pool = QUESTIONS[catId];
+      if (!state.usedQuestions[catId]) state.usedQuestions[catId] = [];
+      let available = pool.map((q, i) => ({ q, i })).filter(item => !state.usedQuestions[catId].includes(item.i));
+      if (available.length === 0) {
+        state.usedQuestions[catId] = [];
+        available = pool.map((q, i) => ({ q, i }));
+      }
+      const chosen = available[Math.floor(Math.random() * available.length)];
+      state.usedQuestions[catId].push(chosen.i);
+
+      // Barajar opciones
+      const indexed = chosen.q.options.map((text, idx) => ({ text, correct: idx === chosen.q.answer }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+      }
+
+      return {
+        catId,
+        source: chosen.q.source,
+        q: chosen.q.q,
+        options: indexed.map(o => o.text),
+        answer: indexed.findIndex(o => o.correct)
+      };
+    }
+
+    function setBanner(text, type = "") {
+      el.statusBanner.textContent = text;
+      el.statusBanner.className = `status-banner ${type}`;
+    }
+
+    function openQuestion(catId, isFinal) {
+      state.phase = "answer";
+      state.isFinalQuestion = isFinal;
+      el.btnRoll.disabled = true;
+
+      const cat = CATEGORIES.find(c => c.id === catId);
+      const qData = pickQuestion(catId);
+      state.activeQuestion = qData;
+
+      el.questionCard.classList.remove("hidden");
+      el.qCategoryBadge.textContent = isFinal ? `Pregunta final · ${cat.name}` : cat.name;
+      el.qCategoryBadge.style.background = cat.color;
+      el.qCategoryBadge.style.color = cat.text;
+      el.qSource.textContent = `Fuente: ${qData.source}`;
+      el.qText.textContent = qData.q;
+
+      el.optionsList.innerHTML = "";
+      qData.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => handleAnswer(idx, btn));
+        el.optionsList.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIdx, btnEl) {
+      if (state.phase !== "answer") return;
+      const qData = state.activeQuestion;
+      const buttons = Array.from(el.optionsList.querySelectorAll(".opt-btn"));
+      buttons.forEach(b => (b.disabled = true));
+
+      const player = state.players[state.currentPlayer];
+      const isCorrect = selectedIdx === qData.answer;
+
+      if (isCorrect) {
+        btnEl.classList.add("correct");
+        const tile = state.players[state.currentPlayer].pos;
+        const canEarnWedge = HQ_TILES.has(tile) && !player.wedges.has(qData.catId);
+
+        if (state.isFinalQuestion) {
+          state.phase = "victory";
+          setBanner(`¡${player.name} ha acertado la pregunta final y gana el Trivial!`, "success");
+          el.victoryCard.classList.remove("hidden");
+          el.victoryTitle.textContent = `¡Victoria de ${player.name}!`;
+          el.victoryDesc.textContent = "Ha reunido los 5 quesitos y superado la pregunta decisiva con los apuntes de Lengua y Literatura.";
+          return;
+        }
+
+        if (canEarnWedge) {
+          player.wedges.add(qData.catId);
+          setBanner(`¡Correcto! ${player.name} gana el quesito de ${CATEGORIES.find(c => c.id === qData.catId).name} y repite turno.`, "success");
+        } else {
+          setBanner(`¡Correcto! ${player.name} acierta y repite turno.`, "success");
+        }
+
+        renderPlayers();
+        state.phase = "roll";
+        el.btnRoll.disabled = false;
+        el.diceHint.textContent = "¡Has acertado! Lanza el dado de nuevo.";
+      } else {
+        btnEl.classList.add("wrong");
+        buttons[qData.answer].classList.add("correct");
+        setBanner(`Incorrecto. La respuesta correcta era: "${qData.options[qData.answer]}". Pasa el turno.`, "error");
+
+        state.currentPlayer = (state.currentPlayer + 1) % state.players.length;
+        state.phase = "roll";
+        el.btnRoll.disabled = false;
+        updateTurnLabels();
+        renderPlayers();
+      }
+    }
+
+    function updateTurnLabels() {
+      const p = state.players[state.currentPlayer];
+      el.turnLabel.textContent = `Turno de ${p.name}`;
+      el.diceHint.textContent = p.wedges.size === 5
+        ? "¡Tienes los 5 quesitos! Lanza para la pregunta final."
+        : "Lanza el dado para avanzar por el tablero.";
+    }
+
+    function rollDice() {
+      if (state.phase !== "roll") return;
+      const roll = Math.floor(Math.random() * 6) + 1;
+      state.lastDice = roll;
+      el.diceFace.textContent = String(roll);
+
+      const player = state.players[state.currentPlayer];
+      player.pos = (player.pos + roll) % NUM_TILES;
+      renderBoard();
+
+      const cat = TILE_CATEGORIES[player.pos];
+      const isFinal = player.wedges.size === 5;
+      setBanner(`${player.name} ha sacado un ${roll} y cae en ${cat.name}${HQ_TILES.has(player.pos) ? " (casilla de quesito ★)" : ""}.`);
+      openQuestion(cat.id, isFinal);
+    }
+
+    function initGame() {
+      state.players = state.twoPlayers
+        ? [
+            { name: "Jugadora 1", pos: 0, wedges: new Set() },
+            { name: "Jugador 2", pos: 0, wedges: new Set() }
+          ]
+        : [{ name: "Jugadora 1", pos: 0, wedges: new Set() }];
+
+      state.currentPlayer = 0;
+      state.phase = "roll";
+      state.isFinalQuestion = false;
+      el.diceFace.textContent = "🎲";
+      el.questionCard.classList.add("hidden");
+      el.victoryCard.classList.add("hidden");
+      el.btnRoll.disabled = false;
+      el.btnModeToggle.textContent = state.twoPlayers ? "Modo: 2 Jugadores" : "Modo: 1 Jugador";
+
+      setBanner("¡Bienvenidos! Consigue los 5 quesitos (en las casillas ★) y acierta la pregunta final para ganar.");
+      updateTurnLabels();
+      renderPlayers();
+      renderBoard();
+    }
+
+    el.btnRoll.addEventListener("click", rollDice);
+    el.btnRestart.addEventListener("click", initGame);
+    el.btnPlayAgain.addEventListener("click", initGame);
+    el.btnModeToggle.addEventListener("click", () => {
+      state.twoPlayers = !state.twoPlayers;
+      initGame();
+    });
+
+    initGame();
+  </script>
+</body>
+</html>
